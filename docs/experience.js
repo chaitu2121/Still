@@ -3,7 +3,7 @@
   const isMobile=window.matchMedia('(max-width: 760px)').matches;
   const prefersReduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(!stage)return;
-  if(isMobile||prefersReduced){
+  if(prefersReduced){
     stage.classList.add('world-ready','world-webgl-fallback','world-mobile-mode');
     const phone=stage.querySelector('.fallback-phone');
     const flip=document.getElementById('worldFlip');
@@ -24,7 +24,9 @@
   if(!stage||!canvas)return;
   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const coarse=matchMedia('(pointer: coarse)').matches;
-  const lowPower=coarse||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=4);
+  const cores=navigator.hardwareConcurrency||6;
+  const memory=navigator.deviceMemory||6;
+  const lowPower=cores<=4||memory<=4;
   let renderer,scene,camera,phoneRig,orbRig,orbMaterial,particles,texture,ctx,screenCanvas,raf,resizeObserver;
   let elapsed=0,running=true,flipped=false,dragging=false,ptr={x:0,y:0},target={x:-.08,y:-.32},rotation={x:-.08,y:-.32};
   const clock=new THREE.Clock();
@@ -79,7 +81,7 @@
       core.position.set(x,y,-.112);core.rotation.y=Math.PI;phoneRig.add(core);
     });
     [-.52,.18].forEach(y=>{const b=new THREE.Mesh(new THREE.BoxGeometry(.045,.27,.07),new THREE.MeshStandardMaterial({color:0x99958b,metalness:.9,roughness:.23}));b.position.set(.69,y,0);phoneRig.add(b);});
-    phoneRig.position.set(.94,-.01,.38);phoneRig.rotation.set(-.06,-.35,.035);phoneRig.scale.setScalar(1.02);scene.add(phoneRig);
+    phoneRig.position.set(isMobile?.55:.94,-.01,.38);phoneRig.rotation.set(-.06,-.35,.035);phoneRig.scale.setScalar(isMobile?.92:1.02);scene.add(phoneRig);
   }
   const vertexShader=[
     'uniform float uTime;','varying vec3 vNormal;','varying vec3 vView;','varying vec3 vPos;',
@@ -111,30 +113,31 @@
 
   function buildScene(){
     const w=stage.clientWidth||560,h=stage.clientHeight||570;
-    scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(35,w/h,.1,100);camera.position.set(0,0,7.8);
+    scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(35,w/h,.1,100);camera.position.set(0,0,isMobile?8.65:7.8);
     renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:!lowPower,powerPreference:'high-performance',stencil:false,depth:true});
-    renderer.setPixelRatio(Math.min(devicePixelRatio||1,lowPower?1.25:1.75));renderer.setSize(w,h,false);
+    renderer.setPixelRatio(Math.min(devicePixelRatio||1,isMobile?1.6:(lowPower?1.25:1.75)));renderer.setSize(w,h,false);
     renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.14;renderer.setClearColor(0,0);
     scene.add(new THREE.HemisphereLight(0xfff4e3,0x4b6157,2.05));
     const key=new THREE.DirectionalLight(0xffe4c8,3.3);key.position.set(-3,4,5);scene.add(key);
     const rim=new THREE.PointLight(0x7eaa92,18,9,2);rim.position.set(3,-1,2);scene.add(rim);
     const warm=new THREE.PointLight(0xd17d5e,13,8,2);warm.position.set(-3,1,-1);scene.add(warm);
-    orbRig=new THREE.Group();orbRig.position.set(-.65,.1,-.9);scene.add(orbRig);
+    orbRig=new THREE.Group();orbRig.position.set(-.65,.1,-.9);orbRig.scale.setScalar(isMobile?.88:1);scene.add(orbRig);
     orbMaterial=new THREE.ShaderMaterial({uniforms:{uTime:{value:0}},vertexShader,fragmentShader});
-    const orb=new THREE.Mesh(new THREE.SphereGeometry(1.48,lowPower?72:120,lowPower?72:120),orbMaterial);orb.scale.set(1,1.02,.93);orbRig.add(orb);
+    const orbSegments=lowPower?64:(isMobile?96:120);
+    const orb=new THREE.Mesh(new THREE.SphereGeometry(1.48,orbSegments,orbSegments),orbMaterial);orb.scale.set(1,1.02,.93);orbRig.add(orb);
     const ringGroup=new THREE.Group();orbRig.add(ringGroup);
     [{r:1.88,t:.009,color:0xc18a6b,rx:1.22,ry:-.26,rz:.18,op:.56},{r:2.10,t:.005,color:0x789586,rx:.42,ry:.6,rz:-.48,op:.48},{r:2.32,t:.004,color:0xbca78c,rx:1.53,ry:.1,rz:.55,op:.35}].forEach(q=>{
       const ring=new THREE.Mesh(new THREE.TorusGeometry(q.r,q.t,6,220),new THREE.MeshBasicMaterial({color:q.color,transparent:true,opacity:q.op,side:THREE.DoubleSide}));
       ring.rotation.set(q.rx,q.ry,q.rz);ringGroup.add(ring);
     });
     orbRig.userData.rings=ringGroup;
-    const count=lowPower?190:480,positions=new Float32Array(count*3);
+    const count=lowPower?190:(isMobile?360:480),positions=new Float32Array(count*3);
     for(let i=0;i<count;i++){const r=2.4+Math.random()*2.2,t=Math.random()*Math.PI*2,p=Math.acos(2*Math.random()-1);positions[3*i]=r*Math.sin(p)*Math.cos(t);positions[3*i+1]=r*Math.sin(p)*Math.sin(t);positions[3*i+2]=r*Math.cos(p)*.72;}
     const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(positions,3));
     particles=new THREE.Points(pg,new THREE.PointsMaterial({color:0xc18b6d,size:lowPower?.012:.016,transparent:true,opacity:.48,depthWrite:false,blending:THREE.AdditiveBlending,sizeAttenuation:true}));
     scene.add(particles);createPhone();
-    if('ResizeObserver'in window){resizeObserver=new ResizeObserver(()=>{const nw=stage.clientWidth||560,nh=stage.clientHeight||570;camera.aspect=nw/nh;camera.updateProjectionMatrix();renderer.setSize(nw,nh,false);renderer.setPixelRatio(Math.min(devicePixelRatio||1,lowPower?1.25:1.75));});resizeObserver.observe(stage);}
-    else addEventListener('resize',()=>{const nw=stage.clientWidth||560,nh=stage.clientHeight||570;camera.aspect=nw/nh;camera.updateProjectionMatrix();renderer.setSize(nw,nh,false);});
+    if('ResizeObserver'in window){resizeObserver=new ResizeObserver(()=>{const nw=stage.clientWidth||560,nh=stage.clientHeight||570;camera.aspect=nw/nh;camera.updateProjectionMatrix();renderer.setSize(nw,nh,false);renderer.setPixelRatio(Math.min(devicePixelRatio||1,isMobile?1.6:(lowPower?1.25:1.75)));});resizeObserver.observe(stage);}
+    else addEventListener('resize',()=>{const nw=stage.clientWidth||560,nh=stage.clientHeight||570;camera.aspect=nw/nh;camera.updateProjectionMatrix();renderer.setSize(nw,nh,false);renderer.setPixelRatio(Math.min(devicePixelRatio||1,isMobile?1.6:(lowPower?1.25:1.75)));});
   }
   function renderLoop(){
     raf=requestAnimationFrame(renderLoop);if(!running||!renderer)return;

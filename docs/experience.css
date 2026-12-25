@@ -50,9 +50,9 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--terra);outline-offs
 @media(prefers-reduced-motion:reduce){#still-world{display:none}.world-fallback{display:flex}.world-stage .world-demo-card,.world-stage .world-topline,.world-stage .world-bottomline,.world-stage .world-flip,.world-stage .world-hint{opacity:1;transform:none}.world-stage .world-demo-card{transform:translateY(-40%)}.fallback-orb{animation:none}}
 
 
-/* MOBILE ART DIRECTION — calm, deliberate, no decorative motion */
+/* MOBILE CINEMATIC ART DIRECTION — full motion, responsive VFX */
 @media (max-width:760px) {
-  html { scroll-behavior:auto; }
+  html { scroll-behavior:smooth; }
   body::before { opacity:.045; }
   .cursor-glow { display:none !important; }
   .hero { overflow:hidden; }
@@ -66,22 +66,24 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--terra);outline-offs
   .micro-note { margin-top:17px; font-size:10px; }
 
   .hero-art.world-stage {
-    height:390px; min-height:390px; margin:3px 0 0; width:100%;
+    height:450px; min-height:450px; margin:3px 0 0; width:100%;
     border-radius:24px; overflow:hidden; perspective:none;
     background:
       radial-gradient(ellipse at 50% 44%,rgba(206,157,126,.13),transparent 54%),
       linear-gradient(155deg,#eee8dc 0%,#f6f2e9 55%,#ebe5d9 100%);
     border:1px solid rgba(83,76,65,.08);
-    box-shadow:0 16px 42px rgba(49,41,30,.06);
+    box-shadow:0 24px 70px rgba(49,41,30,.11),0 0 70px rgba(189,112,88,.08);
   }
   .world-stage:before {
     inset:12% 9%; border-color:rgba(189,112,88,.12);
     transform:rotate(-15deg) scaleY(.56);
-    box-shadow:0 0 0 24px rgba(126,152,137,.025);
+    transform-origin:center;
+    animation:mobileOrbit 38s linear infinite;
+    box-shadow:0 0 0 24px rgba(126,152,137,.035),0 0 0 55px rgba(189,112,88,.025);
   }
-  .world-stage:after { width:65%; height:65%; top:13%; right:17%; opacity:.6; filter:blur(45px); }
-  #still-world { display:none !important; }
-  .world-fallback { display:flex !important; inset:0; overflow:hidden; }
+  .world-stage:after { width:65%; height:65%; top:13%; right:17%; opacity:.72; filter:blur(52px); animation:mobileGlow 8s ease-in-out infinite alternate; }
+  #still-world { display:block !important; }
+  .world-fallback { display:none !important; inset:0; overflow:hidden; }
   .fallback-orb {
     width:210px; height:210px; top:42%; left:50%;
     transform:translate(-50%,-50%);
@@ -115,7 +117,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--terra);outline-offs
     top:15px; left:15px; right:15px; font-size:7px; letter-spacing:.15em;
   }
   .world-line { max-width:45px; }
-  .world-hint,.world-bottomline { display:none !important; }
+  .world-hint { top:42px; right:14px; font-size:10px; }
+  .world-bottomline { bottom:14px; font-size:7px; letter-spacing:.12em; }
   .world-demo-card {
     top:auto; left:12px; bottom:12px; transform:none;
     width:148px; padding:11px 12px 10px; border-radius:14px;
@@ -133,13 +136,9 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--terra);outline-offs
     backdrop-filter:none;
   }
 
-  .scroll-cue { display:none; }
-  .marquee-track {
-    width:100%; justify-content:center; gap:13px; padding:15px 8px;
-    animation:none !important; transform:none !important;
-  }
+  .scroll-cue { display:flex; bottom:9px; font-size:8px; }
+  .marquee-track { width:max-content; justify-content:flex-start; gap:20px; padding:16px 0; animation:marquee 28s linear infinite; }
   .marquee-track span { font-size:14px; }
-  .marquee-track span:nth-of-type(n+4),.marquee-track i:nth-of-type(n+4) { display:none; }
   .features,.flip-section,.themes-section { padding:68px 0; }
   .section-head { margin-bottom:27px; }
   .section-head h2 { font-size:clamp(40px,11vw,55px); }
@@ -152,15 +151,15 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--terra);outline-offs
   }
   .feature h3 { font-size:24px; margin:14px 0 7px; }
   .feature p { font-size:12px; line-height:1.65; max-width:100%; }
-  .feature-art { display:none !important; }
+  .feature-art { display:block; opacity:.48; transform:scale(.78); transform-origin:bottom right; }
   .feature-icon { width:36px; height:36px; border-radius:12px; }
   .dark-section { padding:72px 0; }
-  .dark-section:before,.dark-section:after { display:none; }
+  .dark-section:before,.dark-section:after { display:block; }
   .ritual-grid,.flip-grid,.theme-row { gap:24px; }
   .ritual-visual { min-height:240px; order:0; }
   .breath-stage { width:205px; height:205px; }
   .breath-stage:after { inset:-14px; }
-  .breath-stage .core { width:108px; height:108px; animation:none !important; }
+  .breath-stage .core { width:108px; height:108px; animation:breath 7s ease-in-out infinite; }
   .ritual-copy h2,.flip-copy h2,.theme-copy h2 { font-size:clamp(41px,11vw,56px); }
   .ritual-copy>p,.flip-copy p,.theme-copy p { font-size:13px; line-height:1.7; }
   .breath-timeline { gap:7px; margin-top:22px; }
@@ -172,7 +171,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--terra);outline-offs
   .flip-lab:before { width:290px; height:290px; }
   .flip-lab:after { width:220px; height:220px; }
   .lab-phone { width:105px; height:193px; }
-  .sensor-rings { width:215px; height:215px; animation:none !important; }
+  .sensor-rings { width:215px; height:215px; animation:orbit 32s linear infinite; }
   .theme-showcase { min-height:250px; border-radius:22px; }
   .theme-showcase:before { width:245px; height:245px; box-shadow:0 0 0 25px rgba(255,255,255,.025),0 0 0 50px rgba(255,255,255,.02); }
   .swatches { gap:7px; }
@@ -183,14 +182,9 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--terra);outline-offs
   .footer-row { gap:14px; }
   .footer-note { display:none; }
 
-  /* No competing animation layers on a phone. The visual hierarchy stays still. */
-  *,*::before,*::after {
-    animation:none !important;
-    transition:none !important;
-    scroll-behavior:auto !important;
-  }
-  .reveal { opacity:1 !important; transform:none !important; }
-  .feature:hover,.button:hover,.nav-cta:hover { transform:none !important; box-shadow:none !important; }
+  .feature:hover,.button:hover,.nav-cta:hover { box-shadow:0 16px 34px rgba(36,34,30,.14); }
+  @keyframes mobileOrbit { to { transform:rotate(345deg) scaleY(.56); } }
+  @keyframes mobileGlow { from { transform:scale(.88) translate3d(-3%,2%,0); opacity:.48; } to { transform:scale(1.12) translate3d(4%,-3%,0); opacity:.82; } }
 }
 
 
