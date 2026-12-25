@@ -82,8 +82,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--terra);outline-offs
     box-shadow:0 0 0 24px rgba(126,152,137,.035),0 0 0 55px rgba(189,112,88,.025);
   }
   .world-stage:after { width:65%; height:65%; top:13%; right:17%; opacity:.72; filter:blur(52px); animation:mobileGlow 8s ease-in-out infinite alternate; }
-  #still-world { display:block !important; }
-  .world-fallback { display:none !important; inset:0; overflow:hidden; }
+  #still-world { display:block; }
+  .world-fallback { display:none; inset:0; overflow:hidden; }
   .fallback-orb {
     width:210px; height:210px; top:42%; left:50%;
     transform:translate(-50%,-50%);

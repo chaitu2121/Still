@@ -81,7 +81,7 @@
       core.position.set(x,y,-.112);core.rotation.y=Math.PI;phoneRig.add(core);
     });
     [-.52,.18].forEach(y=>{const b=new THREE.Mesh(new THREE.BoxGeometry(.045,.27,.07),new THREE.MeshStandardMaterial({color:0x99958b,metalness:.9,roughness:.23}));b.position.set(.69,y,0);phoneRig.add(b);});
-    phoneRig.position.set(isMobile?.55:.94,-.01,.38);phoneRig.rotation.set(-.06,-.35,.035);phoneRig.scale.setScalar(isMobile?.92:1.02);scene.add(phoneRig);
+    phoneRig.position.set(isMobile ? .55 : .94,-.01,.38);phoneRig.rotation.set(-.06,-.35,.035);phoneRig.scale.setScalar(isMobile ? .92 : 1.02);scene.add(phoneRig);
   }
   const vertexShader=[
     'uniform float uTime;','varying vec3 vNormal;','varying vec3 vView;','varying vec3 vPos;',
@@ -121,7 +121,7 @@
     const key=new THREE.DirectionalLight(0xffe4c8,3.3);key.position.set(-3,4,5);scene.add(key);
     const rim=new THREE.PointLight(0x7eaa92,18,9,2);rim.position.set(3,-1,2);scene.add(rim);
     const warm=new THREE.PointLight(0xd17d5e,13,8,2);warm.position.set(-3,1,-1);scene.add(warm);
-    orbRig=new THREE.Group();orbRig.position.set(-.65,.1,-.9);orbRig.scale.setScalar(isMobile?.88:1);scene.add(orbRig);
+    orbRig=new THREE.Group();orbRig.position.set(-.65,.1,-.9);orbRig.scale.setScalar(isMobile ? .88 : 1);scene.add(orbRig);
     orbMaterial=new THREE.ShaderMaterial({uniforms:{uTime:{value:0}},vertexShader,fragmentShader});
     const orbSegments=lowPower?64:(isMobile?96:120);
     const orb=new THREE.Mesh(new THREE.SphereGeometry(1.48,orbSegments,orbSegments),orbMaterial);orb.scale.set(1,1.02,.93);orbRig.add(orb);
