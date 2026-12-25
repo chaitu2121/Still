@@ -10,6 +10,7 @@
   <meta property="og:type" content="website">
   <title>Still — Make room for what matters</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="experience.css">
   <style>
     :root {
       --paper: #f4f0e7;
@@ -342,6 +343,7 @@
   </style>
 </head>
 <body>
+  <div id="worldProgress" aria-hidden="true"></div>
   <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
   <header class="topbar" id="topbar">
     <div class="wrap nav">
@@ -371,22 +373,19 @@
           </div>
           <div class="micro-note"><span></span> Made for intentional moments. Built natively for Android.</div>
         </div>
-        <div class="hero-art" aria-label="Stylized interactive preview of the Still focus timer">
-          <div class="halo"></div><div class="orbit one"></div><div class="orbit two"></div><div class="orbit three"></div>
-          <div class="float-chip left"><span class="chip-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.5"/></svg></span><span>42-second reset<b>Breathing ritual</b></span></div>
-          <div class="phone" id="heroPhone">
-            <div class="phone-screen">
-              <div class="phone-camera"></div>
-              <div class="phone-top"><span>9:41</span><span>◔ &nbsp; ◉ &nbsp; ▰</span></div>
-              <div class="phone-brand">Still</div><div class="phone-theme">Oatmeal &amp; Zen Stone</div>
-              <div class="phone-mode"><span class="selected">Focus</span><span>Short</span><span>Long</span></div>
-              <div class="phone-cycle">● &nbsp; ○ &nbsp; ○ &nbsp; ○ &nbsp; CYCLE 1 / 4</div>
-              <div class="phone-ring"><div class="ring-track"></div><div><div class="phone-time" id="demoTime">25:00</div><div class="phone-caption" id="demoCaption">Make this moment count</div></div></div>
-              <button class="phone-play" id="demoToggle" aria-label="Start demo timer"><svg id="demoIcon" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>
-              <div class="phone-bottom"><span>◷ &nbsp; TIMER</span><span>☷ &nbsp; TASKS</span><span>▥ &nbsp; STATS</span></div>
-            </div>
+        <div class="hero-art world-stage" id="worldStage" aria-label="Interactive 3D Still phone and luminous focus object">
+          <canvas id="still-world" aria-label="Three-dimensional Still phone and animated focus orb"></canvas>
+          <div class="world-fallback" aria-hidden="true"><div class="fallback-orb"></div><div class="fallback-phone"><span>Still</span><strong>25:00</strong><i>MINDFUL FOCUS</i></div></div>
+          <div class="world-topline"><span class="world-live-dot"></span><span>AN OBJECT FOR YOUR ATTENTION</span><span class="world-line"></span><span>01 / 05</span></div>
+          <div class="world-demo-card">
+            <div class="world-card-head"><span>LIVE FOCUS PREVIEW</span><span class="world-card-pulse"></span></div>
+            <div class="world-demo-time" id="demoTime">25:00</div>
+            <div class="world-demo-caption" id="demoCaption">Make this moment count</div>
+            <button class="world-demo-toggle" id="demoToggle" aria-label="Start demo timer"><svg id="demoIcon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>Try the timer</span></button>
           </div>
-          <div class="float-chip right"><span class="chip-icon terra"><svg viewBox="0 0 24 24" fill="none"><path d="M5 8v8m4-12v16m4-11v6m4-10v14m4-9v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span>Quiet by design<b>Sound · Haptics · Space</b></span></div>
+          <div class="world-bottomline"><span>DRAG TO EXPLORE</span><span class="world-bottom-rule"></span><span>NO SOUND · JUST MOTION</span></div>
+          <button class="world-flip" id="worldFlip" type="button">TURN THE DEVICE <span>↗</span></button>
+          <div class="world-hint" id="worldHint">A quieter kind of technology.</div>
         </div>
       </div>
       <div class="scroll-cue">Scroll to slow down</div>
@@ -484,6 +483,8 @@
     <div class="footer-links"><a href="https://github.com/chaitu2121/Still" target="_blank" rel="noopener">GitHub</a><a href="https://github.com/chaitu2121/Still/issues" target="_blank" rel="noopener">Issues</a><a href="#top">Back to top ↑</a></div>
   </div></footer>
 
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
   <script>
     (function () {
       const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -603,5 +604,6 @@
       });
     }());
   </script>
+  <script type="module" src="experience.js"></script>
 </body>
 </html>
