@@ -1,0 +1,33 @@
+<resources>
+    <string name="app_name">Still</string>
+
+    <!-- Notification Channel Names & Descriptions -->
+    <string name="notification_channel_focus_name">Focus Sessions</string>
+    <string name="notification_channel_focus_desc">Alerts when your focus session is completed.</string>
+    <string name="notification_channel_breaks_name">Breaks</string>
+    <string name="notification_channel_breaks_desc">Alerts when your rest break has ended.</string>
+    <string name="notification_channel_reminders_name">Daily Focus Reminders</string>
+    <string name="notification_channel_reminders_desc">Gentle daily prompts to return to mindful focus.</string>
+
+    <!-- Notification Titles & Texts -->
+    <string name="notification_focus_title">STILL</string>
+    <string name="notification_focus_text">Your focus session is complete.</string>
+    <string name="notification_break_title">STILL</string>
+    <string name="notification_break_text">Ready for your next moment?</string>
+    <string name="notification_reminder_title">STILL</string>
+    <string name="notification_reminder_text">A moment to focus.</string>
+
+    <!-- Notification Action Labels -->
+    <string name="notification_action_start_break">Start Break</string>
+    <string name="notification_action_start_focus">Start Focus</string>
+    <string name="notification_action_dismiss">Dismiss</string>
+    <string name="notification_action_reset">Reset</string>
+    <string name="notification_action_pause">Pause</string>
+    <string name="notification_action_resume">Resume</string>
+
+    <!-- Live Notification Strings -->
+    <string name="notification_live_focus_running">Focus • %s remaining</string>
+    <string name="notification_live_focus_paused">Focus paused • %s remaining</string>
+    <string name="notification_live_break_running">Break • %s remaining</string>
+    <string name="notification_live_break_paused">Break paused • %s remaining</string>
+</resources>
