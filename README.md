@@ -32,6 +32,14 @@
 
 ---
 
+## Interactive website
+
+Still also has a standalone animated product website in [`docs/`](docs/). It includes a responsive visual landing page, an interactive timer preview, a face-down phone interaction demo, animated breathing visuals, feature storytelling, and theme previews. The interactions on this website are illustrative demos; actual sensor behavior belongs to the Android app.
+
+**Publish with GitHub Pages:** open [Repository Pages settings](https://github.com/chaitu2121/Still/settings/pages), choose **Deploy from a branch**, select branch `main` and folder `/docs`, then save. GitHub Pages will publish the site at [`https://chaitu2121.github.io/Still/`](https://chaitu2121.github.io/Still/) after deployment. See the [official publishing-source guide](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
+
+---
+
 ## The idea behind Still
 
 Most focus apps ask you to tap a button and start a countdown. Still adds a physical cue to that moment.
