@@ -1,7 +1,9 @@
 (() => {
   const stage=document.getElementById('worldStage');
   const isMobile=window.matchMedia('(max-width: 760px)').matches;
-  const prefersReduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const forceVfx=new URLSearchParams(window.location.search).get('vfx')==='1';
+  const prefersReduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches&&!forceVfx;
+  if(forceVfx)document.documentElement.classList.add('vfx-enabled');
   if(!stage)return;
   if(prefersReduced){
     stage.classList.add('world-ready','world-webgl-fallback','world-mobile-mode');

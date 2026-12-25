@@ -191,6 +191,12 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--terra);outline-offs
 @media (prefers-reduced-motion:reduce) { .fallback-phone { animation:none !important; } }
 
 
+@media(prefers-reduced-motion:reduce) {
+  html.vfx-enabled #still-world { display:block !important; }
+  html.vfx-enabled .world-fallback { display:none !important; }
+  html.vfx-enabled .fallback-orb { animation:fallbackBreathe 7s ease-in-out infinite !important; }
+}
+
 @media(max-width:760px) {
   .fallback-phone.flipped {
     transform:translate(-50%,-50%) rotateY(180deg) rotate(-5deg);
