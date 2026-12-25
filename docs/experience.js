@@ -1,5 +1,25 @@
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js';
 (() => {
+  const stage=document.getElementById('worldStage');
+  const isMobile=window.matchMedia('(max-width: 760px)').matches;
+  const prefersReduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!stage)return;
+  if(isMobile||prefersReduced){
+    stage.classList.add('world-ready','world-webgl-fallback','world-mobile-mode');
+    const phone=stage.querySelector('.fallback-phone');
+    const flip=document.getElementById('worldFlip');
+    const hint=document.getElementById('worldHint');
+    let flipped=false;
+    flip?.addEventListener('click',()=>{
+      flipped=!flipped;
+      phone?.classList.toggle('flipped',flipped);
+      if(hint)hint.textContent=flipped?'A different side. Same intention.':'A quieter kind of technology.';
+      flip.innerHTML=flipped?'RETURN DEVICE <span>↗</span>':'TURN THE DEVICE <span>↗</span>';
+    });
+    return;
+  }
+  import('https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js')
+    .then(THREE=>{
+      try { (() => {
   const stage=document.getElementById('worldStage'),canvas=document.getElementById('still-world');
   if(!stage||!canvas)return;
   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -167,4 +187,14 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.m
     requestAnimationFrame(()=>stage.classList.add('world-ready'));
     if(document.readyState==='complete')motionDesign();else addEventListener('load',motionDesign,{once:true});
   }catch(error){console.warn('Still 3D experience fallback:',error);stage.classList.add('world-ready','world-webgl-fallback');}
+})(); }
+      catch(error) {
+        console.warn('Still 3D scene fell back:',error);
+        stage.classList.add('world-ready','world-webgl-fallback');
+      }
+    })
+    .catch(error=>{
+      console.warn('Three.js could not load; showing static product scene:',error);
+      stage.classList.add('world-ready','world-webgl-fallback');
+    });
 })();
