@@ -42,6 +42,51 @@ It is optional, sensor-aware, and designed to make the transition into focused w
 
 Still brings that interaction together with a flexible Pomodoro timer, a short breathing ritual, ambient sound, task planning, and simple progress insights.
 
+## See Still in action
+
+A look at the real Android app. These screenshots are captured from Still and lightly cropped to remove the phone status bar.
+
+<div align="center">
+  <table>
+    <tr>
+      <td align="center" width="33%">
+        <img src="screenshots/02-focus-timer.webp" alt="Still focus timer screen" width="220" />
+        <br /><strong>Focus timer</strong>
+        <br /><sub>Start a focused session with a calm, minimal timer.</sub>
+      </td>
+      <td align="center" width="33%">
+        <img src="screenshots/04-task-manager.webp" alt="Still task manager screen" width="220" />
+        <br /><strong>Task manager</strong>
+        <br /><sub>Keep planned work close to your focus sessions.</sub>
+      </td>
+      <td align="center" width="33%">
+        <img src="screenshots/03-focus-statistics.webp" alt="Still focus statistics screen" width="220" />
+        <br /><strong>Focus statistics</strong>
+        <br /><sub>Review daily, weekly, and all-time focus activity.</sub>
+      </td>
+    </tr>
+    <tr>
+      <td align="center" width="33%">
+        <img src="screenshots/06-short-break.webp" alt="Still short break timer screen" width="220" />
+        <br /><strong>Short break</strong>
+        <br /><sub>Make room for a short reset between sessions.</sub>
+      </td>
+      <td align="center" width="33%">
+        <img src="screenshots/07-long-break.webp" alt="Still long break timer screen" width="220" />
+        <br /><strong>Long break</strong>
+        <br /><sub>Take a longer pause after a focus cycle.</sub>
+      </td>
+      <td align="center" width="33%">
+        <img src="screenshots/01-splash-screen.webp" alt="Still splash screen" width="220" />
+        <br /><strong>Opening screen</strong>
+        <br /><sub>A quiet first moment before getting started.</sub>
+      </td>
+    </tr>
+  </table>
+</div>
+
+---
+
 ## What you can do with Still
 
 <table>
