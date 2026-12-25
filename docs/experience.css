@@ -89,9 +89,10 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--terra);outline-offs
     transform:translate(-50%,-50%);
     background:radial-gradient(circle at 33% 26%,#e8d6bf 0%,#c58d70 27%,#8ba08f 52%,#425e51 73%,#243b33 100%);
     box-shadow:inset -17px -22px 34px rgba(0,0,0,.18),0 14px 54px rgba(104,89,68,.13);
-    animation:none !important;
+    animation:fallbackBreathe 7s ease-in-out infinite;
   }
   .fallback-phone {
+    animation:fallbackPhoneDrift 8s ease-in-out infinite;
     position:absolute; left:50%; top:46%; margin:0;
     width:132px; height:258px; padding:0;
     transform:translate(-50%,-50%) rotate(5deg);
@@ -185,7 +186,9 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--terra);outline-offs
   .feature:hover,.button:hover,.nav-cta:hover { box-shadow:0 16px 34px rgba(36,34,30,.14); }
   @keyframes mobileOrbit { to { transform:rotate(345deg) scaleY(.56); } }
   @keyframes mobileGlow { from { transform:scale(.88) translate3d(-3%,2%,0); opacity:.48; } to { transform:scale(1.12) translate3d(4%,-3%,0); opacity:.82; } }
+  @keyframes fallbackPhoneDrift { 0%,100% { translate:0 0; } 50% { translate:0 -8px; } }
 }
+@media (prefers-reduced-motion:reduce) { .fallback-phone { animation:none !important; } }
 
 
 @media(max-width:760px) {
