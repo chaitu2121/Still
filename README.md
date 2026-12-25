@@ -1,128 +1,240 @@
-# Still
+<div align="center">
+  <img src="app/src/main/res/drawable/img_still_app_logo.png" alt="Still app logo" width="132" />
 
-**A mindful Pomodoro focus app for Android.**
+  <h1>Still</h1>
 
-Still combines structured focus sessions with thoughtful interactions: a configurable Pomodoro timer, optional face-down phone detection, a guided breathing ritual, ambient sound, task tracking, and focus analytics. It is designed to make starting a focus session feel deliberate rather than just starting another countdown.
+  <p><strong>Put your phone down. Get your focus back.</strong></p>
 
-> Still is an actively developed project. Features and device-specific behavior may evolve.
+  <p>
+    A mindful Android Pomodoro app built around a simple idea:<br />
+    make your phone part of your focus ritual—not the thing that breaks it.
+  </p>
 
-## What it does
+  <p>
+    <a href="https://github.com/chaitu2121/Still">Explore the project</a> ·
+    <a href="https://github.com/chaitu2121/Still/issues">Report a bug</a> ·
+    <a href="https://github.com/chaitu2121/Still/discussions">Join the discussion</a>
+  </p>
 
-### Focus timer
-- Focus, short-break, and long-break modes.
-- Configurable session and break durations.
-- Configurable long-break interval.
-- Optional automatic start for breaks and focus sessions.
-- Timer state is managed by a dedicated focus engine and persisted so a session can be restored after app or process interruption.
+  <p>
+    <img src="https://img.shields.io/badge/Platform-Android-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Platform: Android" />
+    <img src="https://img.shields.io/badge/Language-Kotlin-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white" alt="Language: Kotlin" />
+    <img src="https://img.shields.io/badge/UI-Jetpack%20Compose-4285F4?style=for-the-badge&logo=jetpackcompose&logoColor=white" alt="UI: Jetpack Compose" />
+    <img src="https://img.shields.io/badge/Min%20Android-7.0%20(API%2024)+-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Minimum Android API 24" />
+  </p>
+  <p>
+    <img src="https://img.shields.io/github/stars/chaitu2121/Still?style=flat-square" alt="GitHub stars" />
+    <img src="https://img.shields.io/github/forks/chaitu2121/Still?style=flat-square" alt="GitHub forks" />
+    <img src="https://img.shields.io/github/last-commit/chaitu2121/Still?style=flat-square" alt="Last commit" />
+    <img src="https://img.shields.io/github/issues/chaitu2121/Still?style=flat-square" alt="Open issues" />
+  </p>
+</div>
 
-### Flip to Still
-- Optional orientation-aware focus interaction using the device orientation sensors.
-- When enabled, placing the phone face-down can start or resume a focus session.
-- Picking the phone up starts a configurable grace window (5–30 seconds); returning it face-down within that window records a resisted interruption.
-- If the grace window expires, the focus timer pauses.
-- Sensor availability and diagnostics are handled explicitly. Behavior depends on compatible device hardware and sensor readings.
+---
 
-### Pre-focus breathing ritual
-- An optional guided ritual before a focus session.
-- Three breathing cycles: inhale for 4 seconds, hold for 4 seconds, exhale for 6 seconds.
-- The full sequence has a target duration of 42 seconds.
-- Visual phase progress, optional haptic cues, and an optional completion sound.
-- The ritual can be skipped.
+## The idea behind Still
 
-### Ambient sound and feedback
-- Ambient sound options: rain, forest stream, alpha waves, and white noise, plus an off option.
-- Adjustable ambient volume.
-- Optional sound cues, chimes, and haptic feedback.
-- Haptic milestones can provide feedback during focus sessions.
+Most focus apps ask you to tap a button and start a countdown. Still adds a physical cue to that moment.
 
-### Tasks and focus statistics
-- Create and manage tasks with notes, estimated Pomodoros, completion progress, and color tags.
-- Local persistence for tasks and completed sessions using Room.
-- Daily and seven-day focus summaries, completed focus-session counts, and all-time focus totals.
-- Additional stillness metrics for supported Flip to Still sessions.
+Enable **Flip to Still**, place your phone face-down, and the app can start or resume your focus session. When you pick it up, a short grace period gives you a chance to put it back before the timer pauses.
 
-### Themes and Android notifications
-- Five visual theme presets: Oatmeal Stone, Midnight Obsidian, Kyoto Sage, Cosmic Twilight, and Dune Terracotta.
-- Notification actions for session controls.
-- Timer live-alert / foreground notification integration where supported by the Android version and device.
-- Optional reminders and notification preferences.
+It is optional, sensor-aware, and designed to make the transition into focused work feel intentional.
 
-## Technology
+Still brings that interaction together with a flexible Pomodoro timer, a short breathing ritual, ambient sound, task planning, and simple progress insights.
 
-- **Language:** Kotlin
-- **UI:** Jetpack Compose and Material 3
-- **Architecture:** ViewModel, Kotlin Coroutines, and StateFlow
-- **Local storage:** Room database and SharedPreferences
-- **Android integration:** Orientation sensors, haptics, notifications, foreground service, and boot/time-change receivers
-- **Build:** Gradle Kotlin DSL
+## What you can do with Still
 
-## Project structure
+<table>
+  <tr>
+    <td width="50%">
+      <h3>⏱️ Focus with a rhythm</h3>
+      Work in Focus sessions, then switch to Short Break or Long Break. Adjust durations, choose the long-break interval, and configure automatic session transitions.
+    </td>
+    <td width="50%">
+      <h3>📱 Flip to Still</h3>
+      Use your phone's orientation sensors as a focus control. Face-down can start or resume a session; picking it up opens a configurable 5–30 second grace window before pausing.
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <h3>🌬️ Start with a breath</h3>
+      Begin with an optional 42-second guided ritual: inhale for 4 seconds, hold for 4, and exhale for 6—repeated for three cycles. Visual progress, optional haptics, and an optional completion chime are included.
+    </td>
+    <td>
+      <h3>🌧️ Set an atmosphere</h3>
+      Choose from rain, forest stream, alpha-wave-style audio, white noise, or silence. Adjust the ambient volume and enable or disable sound cues.
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <h3>📝 Keep tasks connected to time</h3>
+      Create tasks with notes, color tags, estimated Pomodoros, and completed-Pomodoro progress. Link completed focus sessions to the work you're doing.
+    </td>
+    <td>
+      <h3>📊 See your focus patterns</h3>
+      Review today's focus minutes and completed sessions, a seven-day view, all-time focus totals, and supported Flip to Still interruption metrics.
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <h3>🎨 Make the space yours</h3>
+      Choose from five themes: Oatmeal Stone, Midnight Obsidian, Kyoto Sage, Cosmic Twilight, and Dune Terracotta.
+    </td>
+    <td>
+      <h3>🔔 Stay in control outside the app</h3>
+      Use session notifications and their available actions. An active timer can also use a foreground live-alert presentation on compatible Android versions and devices.
+    </td>
+  </tr>
+</table>
 
-The Android application is in the `app/` module.
+## How Flip to Still works
 
-- `app/src/main/java/com/example/ui/` — Compose screens, UI components, and ViewModels
-- `app/src/main/java/com/example/data/` — Room database, entities, repository, and preferences
-- `app/src/main/java/com/example/sensor/` — orientation sensing and Flip to Still coordination
-- `app/src/main/java/com/example/ritual/` — pre-focus breathing ritual
-- `app/src/main/java/com/example/audio/` — ambient audio and sound cues
-- `app/src/main/java/com/example/notifications/` — notifications and live-alert service
-- `app/src/main/java/com/example/time/` — authoritative focus-session timing
+Flip to Still is disabled by default. Turn it on in the app settings and follow the onboarding instructions.
 
-## Requirements
+1. **Place your phone face-down.** When the orientation engine confirms the face-down position, Still can start or resume the Focus timer.
+2. **Pick your phone up.** Still enters a grace window. The duration is configurable from 5 to 30 seconds.
+3. **Choose to return or continue.** Put the phone face-down before the grace window ends to continue the session and record a resisted interruption.
+4. **Let the timer pause.** If the grace window expires, the focus session pauses.
 
-- Android Studio with a compatible Android SDK and Kotlin/Gradle toolchain.
-- Android 7.0 (API 24) or newer, as set by the app's current `minSdk`.
-- A device with a compatible orientation sensor to use Flip to Still.
+The feature relies on the device's available orientation hardware and sensor readings. Still uses the Android gravity sensor when available and can fall back to accelerometer readings. Sensor behavior can vary between devices; a supported sensor is required.
 
-The project currently compiles against Android SDK 36 and targets SDK 36. Android Studio may prompt you to install the required SDK components.
+## The 42-second pre-focus ritual
 
-## Build and run
+Still includes an optional breathing sequence before a focus session:
 
-1. Clone the repository:
+| Phase | Duration |
+|---|---:|
+| Inhale | 4 seconds |
+| Hold | 4 seconds |
+| Exhale | 6 seconds |
+| **One cycle** | **14 seconds** |
+| **Three cycles** | **42 seconds** |
+
+The ritual displays phase progress and can provide haptic feedback and a completion sound when enabled. You can skip it and move directly to the focus session.
+
+## Built for Android
+
+Still is a native Android application—not a web timer wrapped in a mobile shell.
+
+| Layer | Technology |
+|---|---|
+| Language | Kotlin |
+| Interface | Jetpack Compose, Material 3 |
+| State and lifecycle | Android ViewModel, Kotlin Coroutines, StateFlow |
+| Local persistence | Room Database, SharedPreferences |
+| Focus timing | Dedicated authoritative session engine using monotonic time |
+| Device interaction | Android orientation sensors, vibration and haptics |
+| Background experience | Notifications, alarms, boot/time-change receivers, foreground service |
+| Build configuration | Gradle Kotlin DSL, Android Gradle Plugin |
+
+### Architecture at a glance
+
+```mermaid
+flowchart TD
+    UI["Jetpack Compose UI"] --> VM["ViewModel + StateFlow"]
+    VM --> TIMER["Authoritative Focus Engine"]
+    VM --> DATA["Repository"]
+    DATA --> ROOM["Room Database"]
+    DATA --> PREFS["SharedPreferences"]
+    SENSOR["Orientation Sensors"] --> FLIP["Flip to Still Coordinator"]
+    FLIP --> TIMER
+    VM --> RITUAL["Pre-Focus Ritual"]
+    VM --> FEEDBACK["Audio + Haptic Engines"]
+    TIMER --> NOTIFY["Notifications + Live Alert Service"]
+```
+
+The timer engine is separate from the UI countdown. It tracks session state and elapsed time using monotonic-clock references, helping the session remain consistent across UI updates and app lifecycle changes.
+
+## Getting started
+
+### Requirements
+
+- Android Studio with a compatible Android toolchain.
+- Android SDK Platform 36 for the current project configuration.
+- Android 7.0 (API 24) or newer to install the app.
+- A physical device with a compatible orientation sensor to use Flip to Still.
+
+The current project configuration specifies Kotlin 2.2.10, Android Gradle Plugin 9.1.1, and Gradle 9.3.1.
+
+### Open the project
+
+1. Clone this repository:
 
    ```bash
    git clone https://github.com/chaitu2121/Still.git
-   cd Still
    ```
 
-2. Open the project in Android Studio and allow Gradle to sync.
+2. Open the cloned `Still` folder in Android Studio.
+3. Let Android Studio sync the Gradle project and install the SDK components it requests.
+4. Connect an Android device or start an emulator.
+5. Select the `app` run configuration and press **Run**.
 
-3. Configure any required local services or credentials before building. The repository includes `.env.example` as a configuration template. Do not commit real API keys, service configuration secrets, signing keys, or passwords.
+**Command-line build note:** the repository currently includes Gradle wrapper configuration but does not include the wrapper launch scripts or wrapper JAR. Use Android Studio's Gradle integration, or configure a local Gradle 9.3.1 installation before running command-line Gradle tasks. The usual `./gradlew` command is not available in this checkout yet.
 
-4. Select the `app` run configuration and run it on an Android device or emulator.
+## Project layout
 
-You can also build a debug APK from the project root:
-
-```bash
-./gradlew assembleDebug
+```text
+Still/
+├── app/
+│   └── src/
+│       ├── main/
+│       │   ├── java/com/example/
+│       │   │   ├── audio/          # Ambient audio and sound cues
+│       │   │   ├── data/           # Room, entities, repository, preferences
+│       │   │   ├── haptics/        # Tactile feedback engine
+│       │   │   ├── notifications/  # Notifications and live-alert service
+│       │   │   ├── ritual/         # Breathing ritual logic
+│       │   │   ├── sensor/         # Orientation sensing and Flip to Still
+│       │   │   ├── time/           # Authoritative focus-session engine
+│       │   │   └── ui/             # Compose screens, components, and themes
+│       │   └── res/                # Android resources and app artwork
+│       ├── androidTest/            # Instrumented tests
+│       └── test/                   # Unit and UI-related tests
+├── gradle/                         # Gradle version catalog and wrapper config
+├── build.gradle.kts
+├── settings.gradle.kts
+└── README.md
 ```
 
-On Windows:
+## Testing
 
-```bat
-gradlew.bat assembleDebug
-```
+The repository includes tests for core areas such as:
 
-The generated APK is normally written to `app/build/outputs/apk/debug/`.
+- Focus-session timing and state transitions.
+- Breathing phase calculations and ritual lifecycle.
+- Flip to Still sensor/coordinator architecture.
+- Live notification behavior.
 
-## Configuration and privacy notes
+Test sources are under `app/src/test/` and `app/src/androidTest/`. Test files being present does not imply that every device-specific behavior has been validated on every Android device.
 
-- Tasks, timer preferences, and session records are stored locally using the app's Room database and preferences layer.
-- Android notification permission may be required on supported Android versions.
-- Flip to Still requires suitable device orientation sensors and must be enabled in the app settings.
-- If you add or configure external services, keep credentials out of source control and use local configuration files or environment variables.
+## Permissions and data
 
-## Current project status
+Still integrates with Android capabilities for vibration, notifications, scheduled reminders, boot/time-change handling, and its foreground timer service. Flip to Still reads available orientation sensor data while the feature is enabled.
 
-This repository contains the Android application source code. Build, release, Play Store publication, and device-specific live-alert compatibility should be independently verified for the version you use. No claim of a published Play Store release is made here.
+Task records and completed focus sessions are stored with Room; app preferences are stored with SharedPreferences. Notification and sensor behavior depends on Android version, device hardware, and user permissions.
+
+Before distributing the app, review the final permission set and publish a privacy policy that accurately describes the release build and any external services it uses.
+
+## Project status
+
+Still is an actively developed source-code project. The repository documents the implementation; it does not claim that a public Play Store release, production release build, or universal OEM Live Alert compatibility has been verified. Check the repository's [Releases](https://github.com/chaitu2121/Still/releases) page for any packaged builds.
 
 ## Contributing
 
-Issues, bug reports, and focused pull requests are welcome. Please include:
-- Android version and device model for device-specific issues.
-- Steps to reproduce a bug.
-- Relevant logs or screenshots, with personal information and secrets removed.
+Bug reports, thoughtful suggestions, and pull requests are welcome.
+
+- [Open an issue](https://github.com/chaitu2121/Still/issues) with reproduction steps, Android version, and device model.
+- Keep pull requests focused and explain the reason for the change.
+- Never include API keys, signing credentials, personal data, or private logs in commits or issue attachments.
 
 ## License
 
-No license file is currently included in this repository. Unless a license is added, the default copyright rules apply and reuse, modification, and redistribution are not automatically granted.
+No `LICENSE` file is currently present in this repository. Until a license is added, the source remains subject to default copyright rules; public visibility does not automatically grant permission to reuse, modify, or redistribute it.
+
+---
+
+<div align="center">
+  <strong>Still — make space for what matters.</strong>
+  <br />
+  <sub>Built with Kotlin and Jetpack Compose by <a href="https://github.com/chaitu2121">Chaitanya</a>.</sub>
+</div>
